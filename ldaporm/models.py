@@ -297,9 +297,15 @@ class Model(metaclass=LdapModelBase):
         """
         pass
 
-    def full_clean(self, exclude: List[str] = None, validate_unique: bool = True) -> None:
+    def full_clean(
+        self,
+        exclude: list[str] = None,
+        validate_unique: bool = True,  # noqa: ARG002
+        validate_constraints: bool = True  # noqa: ARG002
+    ) -> None:
         """
         validate_unique is here to fool ModelForm into thinking we're a Django ORM Model
+        validate_constraints is here to fool ModelForm into thinking we're a Django ORM Model
         """
         errors: Dict[str, Any] = {}
         if exclude is None:
@@ -342,5 +348,8 @@ class Model(metaclass=LdapModelBase):
         if errors:
             raise ValidationError(errors)
 
-    def validate_unique(self, exclude: List[str] = None) -> None:
+    def validate_unique(self, exclude: list[str] = None) -> None:
+        pass
+
+    def validate_constraints(self, exclude=None):
         pass
